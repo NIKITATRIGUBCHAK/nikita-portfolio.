@@ -1,0 +1,145 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}</style></head><body>
+<title>Никита — монтаж</title>
+<meta name="claude:search" content="Анимированный сайт-портфолио монтажёра Никиты в духе лендинга: крупная обложка, бегущие строки, всплывающие при прокрутке работы, о себе, услуги, этапы, отзывы и контакты.">
+<style>
+/* макет: обложка на экран, бегущая лента, работы-стопка, услуги, этапы, контакт */
+:root{--bg:#0d0d14;--fg:#f4f2ea;--soft:#9c9bad;--card:#181824;--a:#d4ff3f;--v:#7b5cff;--o:#ff6a3d;color-scheme:dark}
+html{overflow-x:clip}body{position:relative;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:960px;margin:auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,.mq,.num{font-family:Unbounded,system-ui,sans-serif;font-weight:800;text-transform:uppercase}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;background:var(--a);width:100%;transform-origin:0 0;transform:scaleX(0);z-index:9}
+.hero{overflow:clip;min-height:620px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.blob{position:absolute;width:300px;height:300px;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;animation:f 9s ease-in-out infinite alternate}
+@keyframes f{to{transform:translate(90px,70px) scale(1.3)}}
+h1{font-size:clamp(34px,12vw,130px);line-height:1;margin:0;position:relative;white-space:nowrap}
+h1 span{display:inline-block;animation:up .8s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes up{from{transform:translateY(80px) rotate(12deg);opacity:0}}
+.hero p{position:relative;font-size:21px;color:var(--soft);max-width:28ch;animation:up .8s .7s backwards}
+.btn{position:relative;display:inline-block;align-self:flex-start;background:var(--a);color:#0d0d14;padding:16px 28px;border-radius:99px;font-weight:800;text-decoration:none;animation:up .8s .9s backwards}
+.mq{overflow:hidden;white-space:nowrap;padding:14px 0;background:var(--a);color:#0d0d14;font-size:22px;transform:rotate(-3deg);margin:0 -24px;outline:1px solid transparent;-webkit-font-smoothing:antialiased}
+.mq+.mq{background:var(--v);color:var(--fg);transform:rotate(2deg)}
+.mq div{display:inline-block;backface-visibility:hidden;text-rendering:geometricPrecision}
+h2{font-size:clamp(30px,8vw,64px);line-height:1.1;margin:100px 0 28px}
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.w{aspect-ratio:9/16;border-radius:24px;position:relative;overflow:hidden;background:var(--card);transition:transform .25s;max-width:100%}
+.w:hover{transform:scale(1.03) rotate(-1deg)}
+.w video{width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;inset:0;background:linear-gradient(150deg,var(--c),#0d0d14 80%)}
+.ph i{position:absolute;left:50%;top:42%;width:110px;height:110px;margin:-55px;border:10px solid var(--fg);animation:s 5s infinite cubic-bezier(.7,0,.2,1)}
+@keyframes s{33%{transform:rotate(180deg) scale(1.4);border-radius:50%}66%{transform:rotate(270deg) scale(.6)}}
+.w b{position:absolute;left:18px;right:18px;bottom:16px;font-size:19px;text-shadow:0 0 8px #000}
+.row{background:var(--card);border-radius:22px;padding:24px;margin-bottom:14px;display:flex;gap:18px}
+.num{color:var(--a);font-size:26px}.row b{display:block;font-size:21px}.row span{color:var(--soft)}
+.cta{background:var(--v);border-radius:30px;padding:36px 24px;margin:100px 0 40px}.cta h2{margin:0 0 14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.rev{background:var(--card);border-radius:22px;padding:24px;margin:0 0 14px}.rev blockquote{margin:0 0 14px;white-space:pre-line;overflow-wrap:anywhere}.rev figcaption{color:var(--a);font-weight:800}
+.w.wide{aspect-ratio:16/9;grid-column:1/-1}.w video{cursor:pointer}.w em{position:absolute;top:10px;right:10px;background:#000a;color:#fff;font-style:normal;font-size:12px;padding:4px 10px;border-radius:99px;pointer-events:none}.w.wide b{font-size:15px;bottom:8px}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:center;padding:6px 0 14px;scrollbar-width:none;min-width:0}
+.car>*{flex:0 0 auto;scroll-snap-align:center;min-width:0}#list .w{width:min(78%,300px)}#list .w.wide{width:min(90%,560px)}
+#revs{align-items:flex-start}#revs .rev{width:min(86%,400px);box-sizing:border-box;padding:18px;margin:0}
+.rev img{width:100%;border-radius:14px;display:block;margin-bottom:14px}.rev figcaption{font-size:19px;margin-bottom:10px}.rev figcaption a{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.rev blockquote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}.rev.open blockquote{display:block}
+.more{background:none;border:0;padding:0;color:var(--a);font:inherit;text-decoration:underline;cursor:pointer}
+.nav{display:flex;gap:10px;justify-content:center}.nav button{width:52px;height:44px;border-radius:99px;border:1px solid var(--soft);background:var(--card);color:var(--fg);font-size:20px;cursor:pointer}
+.go{display:block;margin-top:12px;background:var(--fg);color:#0d0d14;text-decoration:none;font-weight:800;border-radius:99px;padding:14px 20px;text-align:center;overflow-wrap:anywhere;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+.go:active{transform:scale(.95)}h2 span{display:inline-block}
+.car>*{transform-origin:50% 50%}.w:hover{transform:none}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&display=swap">
+<div id="bar"></div>
+<header class="wrap hero">
+<div class="blob" style="background:var(--v);right:-60px;top:60px"></div><div class="blob" style="background:var(--o);left:-80px;bottom:40px;animation-delay:-4s"></div>
+<h1 id="name" aria-label="Никита">Никита</h1>
+<p>Монтажёр с опытом 2 года. Монтаж и моушн-графика в After Effects.</p>
+<a class="btn" href="#works">Смотреть работы</a>
+</header>
+<div class="mq"><div data-s="1">МОНТАЖ ✦ МОУШН ✦ REELS ✦ AFTER EFFECTS ✦ МОНТАЖ ✦ МОУШН ✦ REELS ✦ AFTER EFFECTS ✦ </div></div>
+<div class="mq"><div data-s="-1">СУБТИТРЫ ✦ ЗВУК ✦ АНИМАЦИЯ ✦ ЦВЕТ ✦ СУБТИТРЫ ✦ ЗВУК ✦ АНИМАЦИЯ ✦ ЦВЕТ ✦ </div></div>
+<main class="wrap">
+<section id="works"><h2 class="r">Монтаж и моушн-графика</h2><div class="car" id="list" tabindex="0"></div><div class="nav"><button type="button" data-go="list" data-d="-1" aria-label="Назад">←</button><button type="button" data-go="list" data-d="1" aria-label="Вперёд">→</button></div></section>
+<section><h2 class="r">Обо мне</h2>
+<div class="row r"><div class="num">2</div><div><b>года в монтаже</b><span>Много работал с клиентами. Освоил After Effects и делаю в нём моушн-графику.</span></div></div></section>
+<section><h2 class="r">Что делаю</h2>
+<div class="row r"><div class="num">✦</div><div><b>Монтаж видео</b><span>Собираю готовый ролик из ваших исходников.</span></div></div>
+<div class="row r"><div class="num">✦</div><div><b>Моушн-графика</b><span>Анимация и графика в After Effects.</span></div></div>
+</section>
+<section><h2 class="r">Как работаем</h2>
+<div class="row r"><div class="num">1</div><div><b>Исходники</b><span>Вы присылаете материал.</span></div></div>
+<div class="row r"><div class="num">2</div><div><b>Обсуждение</b><span>Разбираем все моменты по ролику.</span></div></div>
+<div class="row r"><div class="num">3</div><div><b>Референсы</b><span>Вы показываете примеры того, что нравится.</span></div></div>
+<div class="row r"><div class="num">4</div><div><b>Работа, 1–2 дня</b><span>Монтирую ролик.</span></div></div>
+<div class="row r"><div class="num">5</div><div><b>Готовое видео и правки</b><span>Присылаю результат и вношу правки.</span></div></div>
+<div class="row r"><div class="num">6</div><div><b>Финал</b><span>Вы довольны и забираете видео.</span></div></div>
+</section>
+<section><h2 class="r">Отзывы клиентов</h2>
+<div class="car" id="revs" tabindex="0">
+<figure class="rev r"><img src="reviews/mindmotion.jpg" alt="Профиль mindmotion.live в Instagram" loading="lazy"><figcaption>Mind &amp; Motion<a href="https://www.instagram.com/mindmotion.live" target="_blank" rel="noopener">@mindmotion.live</a></figcaption><blockquote>С тобой очень легко работать. Мне нравится, что не приходится по десять раз объяснять одну и ту же мысль, ты быстро понимаешь и погружаешься какое настроение и смысл хочется передать в ролике. Это сильно экономит время.
+
+По монтажу тоже всё нравится: ролики получаются динамичными, живыми и без ощущения перегруженности. Всегда спокойно и профессионально относишься к правкам, быстро отвечаешь и остаёшься на связи, поэтому весь процесс проходит легко. Есть ощущение что тебе самому действительно важно как получится ролик.
+
+Особенно ценю, что ты не просто монтируешь видео, а стараешься передать атмосферу. Для меня это, наверное, самое важное.
+
+Однозначно могу рекомендовать тебя тем, кто ищет ответственного монтажёра, с которым действительно приятно работать. Особенно тем, кто не хочет объяснять каждую правку на протяжении трёх сезонов сериала😄🙌🏼❤️</blockquote><button type="button" class="more">Читать полностью</button></figure>
+<figure class="rev r"><img src="reviews/vlasova.jpg" alt="Профиль doc_katerina_vlasova в Instagram" loading="lazy"><figcaption>Катарина Власова<a href="https://www.instagram.com/doc_katerina_vlasova" target="_blank" rel="noopener">@doc_katerina_vlasova</a></figcaption><blockquote>Качество монтажа нравится. Единственное пожелание - больше современных фишек и трендов, чтобы ты сам отслеживал новые приемы и предлагал их.
+
+Работать с тобой легко, задачи понимаешь быстро, без долгих объяснений. Всегда на связи, с правками тоже всё комфортно.
+
+По результатам сложно оценивать только монтаж, потому что многое зависит от самого контента: темы, подачи, хуков. Но хороший монтаж точно помогает удерживать внимание, особенно на профессиональных видео.
+
+Отдельно хочу отметить чувство юмора. Мемы и обезьяны - это уже твоя фирменная фишка.
+
+С удовольствием рекомендую тебя знакомым.</blockquote><button type="button" class="more">Читать полностью</button></figure>
+<figure class="rev r"><img src="reviews/dara.jpg" alt="Профиль dara_snimaet в Instagram" loading="lazy"><figcaption>Dara, фотограф<a href="https://www.instagram.com/dara_snimaet" target="_blank" rel="noopener">@dara_snimaet</a></figcaption><blockquote>Мне очень понравилась работа Никиты. Спрашивал по предпочтениям к ролику, про музыку / мемы. Оперативно смонтировал, за что большое спасибо!
+
+Динамично, с юмором, без перегибов. Всегда был на связи. Просмотров чуть больше обычного, но у нас пока был только один ролик, думаю, дальше - больше)</blockquote><button type="button" class="more">Читать полностью</button></figure>
+<figure class="rev r"><img src="reviews/rvusik.jpg" alt="Профиль rvusik_fam в Instagram" loading="lazy"><figcaption>Golod<a href="https://www.instagram.com/rvusik_fam" target="_blank" rel="noopener">@rvusik_fam</a></figcaption><blockquote>Работаем недавно, но впечатления уже очень хорошие. Монтаж цепляющий и современный, особенно нравятся мемные вставки и разные мелкие детали, которые делают ролики намного живее. Никита всегда на связи, быстро отвечает и понимает, что хочется получить. Сейчас вместе меняем формат блога, поэтому только нащупываем новую подачу. Думаю, результаты не заставят себя ждать. Могу его смело рекомендовать!</blockquote><button type="button" class="more">Читать полностью</button></figure>
+<figure class="rev r"><img src="reviews/rvusik.jpg" alt="Профиль rvusik_fam в Instagram" loading="lazy"><figcaption>Lera<a href="https://www.instagram.com/rvusik_fam" target="_blank" rel="noopener">@rvusik_fam</a></figcaption><blockquote>От работы только положительные впечатления. Монтаж динамичный, всегда есть интересные фишки и прикольные отсылки. Очень легко общаться, все правки вносятся быстро. Пока только перестраиваем блог, поэтому больших цифр еще нет, но результатом уже довольны)</blockquote><button type="button" class="more">Читать полностью</button></figure>
+<figure class="rev r"><img src="reviews/devyatko.jpg" alt="Профиль darya_devyatko в Instagram" loading="lazy"><figcaption>Дарья Девятко<a href="https://www.instagram.com/darya_devyatko" target="_blank" rel="noopener">@darya_devyatko</a></figcaption><blockquote>Никита , спасибо тебе за сотрудничество!
+За индивидуальный подход , креативность и за срочность, когда это нужно 🥰.
+Мой первый «зелетевший рилс»- твоих рук дело!
+
+Надеюсь и верю,что создадим ещё много шедевров вместе💕.</blockquote><button type="button" class="more">Читать полностью</button></figure>
+</div><div class="nav"><button type="button" data-go="revs" data-d="-1" aria-label="Назад">←</button><button type="button" data-go="revs" data-d="1" aria-label="Вперёд">→</button></div></section>
+<div class="cta r"><h2>Нужен монтаж? Напишите мне</h2><div><a class="go" href="https://t.me/N1k_Mever1k" target="_blank" rel="noopener">Telegram @N1k_Mever1k</a><a class="go" href="https://www.instagram.com/frames_bynik" target="_blank" rel="noopener">Instagram @frames_bynik</a></div></div>
+</main>
+<script>
+// свои ролики
+const WORKS=[{src:'works/motion2.mp4',p:'works/motion2.jpg'},{src:'works/reel.mp4',p:'works/reel.jpg'}];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const h=document.getElementById('name');h.innerHTML=[...h.textContent].map((l,i)=>`<span style="animation-delay:${i*.08}s">${l}</span>`).join('');
+const list=document.getElementById('list');
+// имя всегда в одну строку, при любом шрифте и ширине экрана
+function fit(){h.style.fontSize='';const need=[...h.children].reduce((a,e)=>a+e.offsetWidth,0),has=h.clientWidth;if(need>has)h.style.fontSize=parseFloat(getComputedStyle(h).fontSize)*has/need*.97+'px'}
+fit();addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);
+for(const w of WORKS){const d=document.createElement('div');d.className='w r'+(w.wide?' wide':'');
+ d.innerHTML=(w.src?`<video src="${w.src}" muted loop playsinline preload="metadata" poster="${w.p}"></video><em>Нажмите для звука</em>`:`<div class="ph" style="--c:${w.c}"><i></i></div>`)+'';
+ const v=d.querySelector('video');if(v)d.onclick=()=>{const on=v.muted;document.querySelectorAll('video').forEach(x=>x.muted=true);v.muted=!on;if(on)v.currentTime=0;v.play();d.querySelector('em').textContent=on?'Звук включён':'Нажмите для звука'};list.append(d)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');
+ if(!e.isIntersecting){v&&v.pause();return}v&&v.play().catch(()=>{});
+ if(!e.target.seen&&!calm){e.target.seen=1;const i=[...e.target.parentNode.children].indexOf(e.target);
+  e.target.animate([{opacity:0,transform:`translateY(90px) rotate(${i%2?6:-6}deg) scale(.85)`},{opacity:1,transform:'none'}],{duration:800,delay:(i%3)*90,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'backwards'})}}),{threshold:.15});
+document.querySelectorAll('.r').forEach(e=>io.observe(e));
+// плавности в духе Apple: всё следует за прокруткой
+const hero=document.querySelector('.hero'),cta=document.querySelector('.cta'),cars=[...document.querySelectorAll('.car')],
+ words=[...document.querySelectorAll('h2')].map(h2=>{h2.innerHTML=h2.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');return h2});
+const cl=v=>Math.max(0,Math.min(1,v));
+function apple(){if(calm)return;const vh=innerHeight;
+ const p=cl(scrollY/(hero.offsetHeight*.8));[...hero.children].forEach((e,i)=>{if(e.classList.contains('blob'))return;e.style.translate=`0 ${p*(40+i*14)}px`;e.style.scale=1-p*.12;e.style.filter=p>.01?`blur(${p*8}px)`:'';e.style.opacity=1-p*.9});
+ words.forEach(h2=>{const top=h2.getBoundingClientRect().top;[...h2.children].forEach((w,i)=>{const q=cl((vh*.98-top)/(vh*.25)-i*.18);w.style.opacity=.15+.85*q;w.style.translate=`0 ${(1-q)*28}px`;w.style.filter=q<.99?`blur(${(1-q)*6}px)`:''})});
+ cars.forEach(c=>{const mid=c.getBoundingClientRect().left+c.clientWidth/2;[...c.children].forEach(e=>{const r=e.getBoundingClientRect(),d=cl(Math.abs(r.left+r.width/2-mid)/c.clientWidth);e.style.scale=1-d*.12;e.style.opacity=1-d*.45})});
+ const q=cl((vh-cta.getBoundingClientRect().top)/(vh*.5));cta.style.scale=.86+.14*q}
+// карусели: стрелки, клавиши и раскрытие длинных отзывов
+function go(c,d){const k=[...c.children],mid=c.getBoundingClientRect().left+c.clientWidth/2;
+ const i=k.map(e=>{const r=e.getBoundingClientRect();return Math.abs(r.left+r.width/2-mid)}).reduce((b,v,i,a)=>v<a[b]?i:b,0);
+ k[Math.max(0,Math.min(k.length-1,i+d))].scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest',inline:'center'})}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(document.getElementById(b.dataset.go),+b.dataset.d));
+document.querySelectorAll('.car').forEach(c=>c.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(c,d)}});
+document.querySelectorAll('.rev').forEach(f=>{const b=f.querySelector('.more'),q=f.querySelector('blockquote');
+ if(q.scrollHeight<=q.clientHeight+2)b.hidden=true;b.onclick=()=>b.textContent=f.classList.toggle('open')?'Свернуть':'Читать полностью'});
+const bar=document.getElementById('bar'),mq=[...document.querySelectorAll('[data-s]')];
+let t=0;(function loop(){t+=calm?0:.6;apple();const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+ bar.style.transform=`scaleX(${max>0?y/max:0})`;
+ mq.forEach(m=>{const half=m.offsetWidth/2,o=((t+y*.5)%half+half)%half;m.style.transform=`translate3d(${m.dataset.s>0?-o:o-half}px,0,0)`});
+ requestAnimationFrame(loop)})();
+</script>
+</body></html>
